@@ -464,7 +464,7 @@ pub fn make_decoder(params: &CodecParameters) -> oxideav_core::Result<Box<dyn De
 /// Per the workspace convention the codec crate declares the tags a
 /// container's `CodecResolver` may route to it. Four identifiers are
 /// grounded by staged references and claimed here, all sharing the
-/// [`probe_vc2_stream`] confidence probe:
+/// `probe_vc2_stream` confidence probe:
 ///
 /// * FourCC **`BBCD`** — the parse-info prefix bytes `0x42 0x42 0x43
 ///   0x44`, the character string "BBCD" as expressed by ISO/IEC 646
@@ -473,7 +473,7 @@ pub fn make_decoder(params: &CodecParameters) -> oxideav_core::Result<Box<dyn De
 /// * Matroska CodecID **[`MATROSKA_CODEC_ID`]** (`V_DIRAC`) — the
 ///   Matroska registry routes VC-2 under this ID; there is no `V_VC2`.
 ///   Each Matroska frame holds a whole VC-2 *sequence* and CodecPrivate
-///   is empty, so a peeked packet is exactly a [`stream_confidence`]
+///   is empty, so a peeked packet is exactly a `stream_confidence`
 ///   walk away from a decision.
 /// * FourCC **[`MP4_SAMPLE_ENTRY`]** (`drac`) and ObjectTypeIndication
 ///   **[`MP4_OBJECT_TYPE`]** (`0xA4`) — the MP4 registration-authority
